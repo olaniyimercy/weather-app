@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            width: 100%;
+            background: linear-gradient(40deg, rgb(185, 21, 130), rgb(32, 81, 171));
+        }
+
+        h2 {
+            padding: 20px;
+            color: #fff;
+            text-align: center;
+        }
+
+        .input-parent {
+            background: #fff;
+            width: 400px;
+            padding: 20px 2rem;
+            border-radius: 0.8rem;
+            margin: 0 auto;
+        }
+
+        .input-field {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: 2fr 1fr;
+            width: 100%;
+        }
+
+        input {
+            border: none;
+            outline: none;
+            border-bottom: 2px solid #ccc;
+        }
+
+        button {
+            background: #4b3aff;
+            color: #fff;
+            padding: 10px;
+            border: none;
+            border-radius: 0.8rem;
+        }
+
+        .details {
+            margin: 20px auto;
+            width: 400px;
+            padding: 20px;
+            background: white;
+            border-radius: 0.8rem;
+
+        }
+
+
+        .details-inner {
+            display: flex;
+            align-items: center;
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Weather Application</h2>
+    <section class="input-parent">
+        <div class="input-field">
+            <input type="text" name="city" id="city" placeholder="Enter city name" required>
+            <button type="submit">Submit</button>
+        </div>
+    </section>
+
+    <!-- weather information board  -->
+
+    <section class="details">
+        <div class="details-inner">
+            <img src="" alt="" id="img" />
+            <p id="condition"></p>
+        </div>
+        <p id="name"></p>
+        <p id="region"></p>
+        <p id="country"></p>
+        <p id="time"></p>
+
+
+        <p id="temp"></p>
+        <p id="cloud"></p>
+        <p id="rain"></p>
+    </section>
+
+
+    <script>
+        const city = document.querySelector('#city');
+
+        let dName = document.querySelector('#name');
+        let dRegion = document.querySelector('#region');
+        let dCountry = document.querySelector('#country');
+        let dTime = document.querySelector('#time');
+        let dTemp = document.querySelector('#temp');
+        let dCloud = document.querySelector('#cloud');
+        let dRain = document.querySelector('#rain');
+
+        document.querySelector('button').addEventListener('click', (e) => {
+            console.log(city.value);
+
+            fetch(`http://api.weatherapi.com/v1/current.json?key=6e854f6add2c459382b84143260309&q=${city.value}`)
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data);
+                    // extract relevant data 
+                    const { location, current } = data;
+                    const name = location.name;
+                    dName.textContent = `Name: ${name}`;
+                    const region = location.region;
+                    dRegion.textContent = `Region: ${region}`;
+                    const country = location.country;
+                    dCountry.textContent = `Country: ${country}`;
+                    const localtime = location.localTime;
+                    // dTime.textContent = `Time: ${localtime}`
+
+                    console.log(location);
+
+
+                    // extract current weather data 
+                    const temp_c = current.temp_c;
+                    dTemp.textContent = `Temp: ${temp_c}°C`;
+                    const cloud = current.cloud;
+                    dCloud.textContent = `Cloud: ${cloud}%`;
+                    const rain = current.chance_of_rain;
+                    dRain.textContent = `Rain: ${rain}%`;
+
+
+                    const text = current.condition.text;
+                    const icon = current.condition.icon;
+                    console.log(icon);
+
+                    document.querySelector('#condition').textContent = `Conditon: ${text}`;
+                    const img = document.querySelector('#img');
+                    img.src = `${icon}` || "";
+                    img.alt = `Icon: ${text}` || "";
+                });
+        })
+
+
+
+    </script>
+</body>
+
+</html>
